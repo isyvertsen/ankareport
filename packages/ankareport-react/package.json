@@ -5,30 +5,34 @@
   "main": "dist/index.cjs.js",
   "module": "dist/index.esm.js",
   "types": "dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "rollup -c",
     "test": "jest",
     "dev": "rollup -c -w"
   },
   "peerDependencies": {
+    "ankareport": ">=0.1.0-beta.19",
     "react": ">=18.0.0",
-    "react-dom": ">=18.0.0",
-    "ankareport": ">=0.1.0-beta.19"
+    "react-dom": ">=18.0.0"
   },
   "devDependencies": {
+    "@rollup/plugin-typescript": "^12.1.0",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^18.3.0",
+    "ankareport": "^0.1.0-beta.19",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^30.2.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
-    "ankareport": "^0.1.0-beta.20",
-    "@types/react": "^18.3.0",
-    "typescript": "^5.9.0",
     "rollup": "^4.52.0",
-    "@rollup/plugin-typescript": "^12.1.0",
     "rollup-plugin-dts": "^6.1.0",
-    "jest": "^29.7.0",
     "ts-jest": "^29.2.0",
-    "@testing-library/react": "^16.0.0",
-    "@testing-library/jest-dom": "^6.6.0"
+    "typescript": "^5.9.0"
   },
   "license": "MIT"
 }
