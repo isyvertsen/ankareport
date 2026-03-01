@@ -11,7 +11,7 @@ jest.mock("ankareport", () => ({
   })),
 }));
 
-import AnkaReport from "ankareport";
+import * as AnkaReport from "ankareport";
 
 afterEach(() => {
   cleanup();

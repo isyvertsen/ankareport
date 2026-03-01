@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import AnkaReport from "ankareport";
+import * as AnkaReport from "ankareport";
 
 type DesignerOptions = Parameters<typeof AnkaReport.designer>[0];
 type ILayout = NonNullable<DesignerOptions["layout"]>;
@@ -27,10 +27,11 @@ export function AnkaDesigner({
   const designerRef = useRef<any>(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const el = containerRef.current;
+    if (!el) return;
 
     const designer = AnkaReport.designer({
-      element: containerRef.current,
+      element: el,
       layout,
       dataSource,
       onSaveButtonClick: onSave,
@@ -46,9 +47,7 @@ export function AnkaDesigner({
     designerRef.current = designer;
 
     return () => {
-      if (containerRef.current) {
-        containerRef.current.innerHTML = "";
-      }
+      el.innerHTML = "";
       designerRef.current = null;
     };
   }, []);
@@ -56,7 +55,7 @@ export function AnkaDesigner({
   return (
     <div
       ref={containerRef}
-      className={`ankareport-designer-wrapper ${className ?? ""}`}
+      className={["ankareport-designer-wrapper", className].filter(Boolean).join(" ")}
       style={{ width: "100%", height: "100%", ...style }}
     />
   );

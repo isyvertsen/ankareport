@@ -1,5 +1,5 @@
 import { useEffect, useRef, useImperativeHandle, forwardRef } from "react";
-import AnkaReport from "ankareport";
+import * as AnkaReport from "ankareport";
 
 type RendererOptions = Parameters<typeof AnkaReport.render>[0];
 type ILayout = RendererOptions["layout"];
@@ -22,12 +22,13 @@ export const AnkaRenderer = forwardRef<AnkaRendererHandle, AnkaRendererProps>(
     const rendererRef = useRef<any>(null);
 
     useEffect(() => {
-      if (!containerRef.current) return;
+      const el = containerRef.current;
+      if (!el) return;
 
-      containerRef.current.innerHTML = "";
+      el.innerHTML = "";
 
       const renderer = AnkaReport.render({
-        element: containerRef.current,
+        element: el,
         layout,
         data,
       });
@@ -35,9 +36,7 @@ export const AnkaRenderer = forwardRef<AnkaRendererHandle, AnkaRendererProps>(
       rendererRef.current = renderer;
 
       return () => {
-        if (containerRef.current) {
-          containerRef.current.innerHTML = "";
-        }
+        el.innerHTML = "";
         rendererRef.current = null;
       };
     }, [layout, data]);
@@ -45,12 +44,12 @@ export const AnkaRenderer = forwardRef<AnkaRendererHandle, AnkaRendererProps>(
     useImperativeHandle(ref, () => ({
       exportToPdf: (filename: string) => rendererRef.current?.exportToPdf(filename),
       exportToXlsx: (filename: string) => rendererRef.current?.exportToXlsx(filename),
-    }));
+    }), []);
 
     return (
       <div
         ref={containerRef}
-        className={`ankareport-renderer-wrapper ${className ?? ""}`}
+        className={["ankareport-renderer-wrapper", className].filter(Boolean).join(" ")}
         style={{ width: "100%", ...style }}
       />
     );
