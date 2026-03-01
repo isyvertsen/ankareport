@@ -10,6 +10,7 @@ module.exports = {
           module: "commonjs",
           esModuleInterop: true,
           moduleResolution: "node",
+          types: ["jest", "@testing-library/jest-dom"],
         },
       },
     ],

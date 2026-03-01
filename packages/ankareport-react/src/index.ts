@@ -1,4 +1,4 @@
 export { AnkaDesigner } from "./AnkaDesigner";
 export { AnkaRenderer } from "./AnkaRenderer";
 export type { AnkaDesignerProps } from "./AnkaDesigner";
-export type { AnkaRendererProps } from "./AnkaRenderer";
+export type { AnkaRendererProps, AnkaRendererHandle } from "./AnkaRenderer";
